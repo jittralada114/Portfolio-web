@@ -6,7 +6,8 @@ import { LabPage } from "./pages/LabPage.tsx";
 import { LabDetailPage } from "./pages/LabDetailPage.tsx";
 import { AboutPage } from "./pages/AboutPage.tsx";
 import { ContactPage } from "./pages/ContactPage.tsx";
-
+import { lazy, Suspense } from "react";
+const HeroScene = lazy(() => import("./components/three/HeroScene.tsx"));
 // หน้าแรก (Hero Section) — เดี๋ยวค่อยย้ายแยกไฟล์ทีหลังเมื่อเนื้อหาเยอะขึ้น
 function HomePage() {
   const { t } = useLanguage();
@@ -50,16 +51,16 @@ function HomePage() {
       </div>
 
       {/* Right: 3D Canvas Area */}
-      <div className="flex aspect-square items-center justify-center rounded-3xl border border-dashed border-border bg-surface/60 p-8 text-center">
-        <div className="space-y-2">
-          <p className="text-sm font-semibold text-primary">3D Canvas Area</p>
-          <p className="text-xs text-muted">
-            {t({
-              th: "พื้นที่จองไว้สำหรับใส่โมเดล 3D แบบโต้ตอบได้",
-              en: "Reserved slot for interactive 3D scene",
-            })}
-          </p>
-        </div>
+      <div className="relative aspect-square overflow-hidden rounded-3xl border border-border bg-surface/40">
+        <Suspense
+          fallback={
+            <div className="flex h-full items-center justify-center text-xs text-muted">
+              Loading 3D...
+            </div>
+          }
+        >
+          <HeroScene />
+        </Suspense>
       </div>
     </section>
   );
