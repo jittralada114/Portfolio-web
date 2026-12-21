@@ -64,7 +64,6 @@ function HomePage() {
 }
 
 export default function App() {
-  const { t } = useLanguage();
 
   return (
     <div className="min-h-screen bg-bg text-text">

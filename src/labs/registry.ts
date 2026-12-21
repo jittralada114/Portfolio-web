@@ -8,6 +8,17 @@ export const labComponentRegistry: Record<
   LazyExoticComponent<ComponentType>
 > = { "glass-login": lazy(() => import("./glass-login/GlassLoginDemo")) };
 
-export const labCodeRegistry: Record<string, string> = {
-    'glass-login': glassLoginCode,
+export interface LabCodeFile {
+    filename: string
+    language: string
+    code: string
+}
+export const labCodeRegistry: Record<string, LabCodeFile[]> = {
+    'glass-login': [
+        {
+            filename: 'GlassLoginDemo.tsx',
+            language: 'tsx',
+            code: glassLoginCode,
+        }
+    ]
 }

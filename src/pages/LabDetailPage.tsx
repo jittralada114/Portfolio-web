@@ -1,9 +1,10 @@
 import { Suspense, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, Sparkles, Check, Code2, Copy, Eye } from "lucide-react";
+import { ArrowLeft, Sparkles, Code2, Eye } from "lucide-react";
 import { useLanguage } from "../contexts/LanguageContext";
 import { getLabBySlug } from "../services/contentService";
 import { labCodeRegistry, labComponentRegistry } from "../labs/registry";
+import { CodeViewer } from "../components/common/CodeViewer";
 
 export function LabDetailPage() {
   const { t } = useLanguage();
@@ -14,17 +15,9 @@ export function LabDetailPage() {
 
   // 2) ไปหยิบ Component จริงจากสมุดทะเบียน registry.ts
   const DemoComponent = slug ? labComponentRegistry[slug] : undefined;
-  const demoCode = slug ? labCodeRegistry[slug] : "";
+  const codeFiles = slug ? (labCodeRegistry[slug] ?? []) : [];
 
   const [activeTab, setActiveTab] = useState<"preview" | "code">("preview");
-  const [copied, setCopied] = useState(false);
-
-  const handleCopy = async () => {
-    if (!demoCode) return;
-    await navigator.clipboard.writeText(demoCode);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
 
   if (!lab || !DemoComponent) {
     return (
@@ -88,20 +81,6 @@ export function LabDetailPage() {
               <Code2 size={14} /> Code
             </button>
           </div>
-
-          {activeTab === "code" && demoCode && (
-            <button
-              onClick={handleCopy}
-              className="flex items-center gap-1.5 rounded-lg border border-border bg-bg px-3 py-1.5 text-xs font-medium text-text transition-colors hover:border-primary"
-            >
-              {copied ? (
-                <Check size={14} className="text-emerald-400" />
-              ) : (
-                <Copy size={14} />
-              )}
-              {copied ? "Copied!" : "Copy"}
-            </button>
-          )}
         </div>
 
         {/* เนื้อหาข้างใน: โชว์ Demo จริง หรือ โชว์โค้ด */}
@@ -118,9 +97,7 @@ export function LabDetailPage() {
             </Suspense>
           </div>
         ) : (
-          <pre className="max-h-[500px] overflow-auto bg-[#0d1117] p-6 text-xs leading-relaxed text-slate-200">
-            <code>{demoCode}</code>
-          </pre>
+          <CodeViewer files={codeFiles} />
         )}
       </div>
 
