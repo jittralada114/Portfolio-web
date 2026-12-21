@@ -4,6 +4,8 @@ import { useLanguage } from "./contexts/LanguageContext.tsx";
 import { ProjectsPage } from "./pages/ProjectsPage.tsx";
 import { LabPage } from "./pages/LabPage.tsx";
 import { LabDetailPage } from "./pages/LabDetailPage.tsx";
+import { AboutPage } from "./pages/AboutPage.tsx";
+import { ContactPage } from "./pages/ContactPage.tsx";
 
 // หน้าแรก (Hero Section) — เดี๋ยวค่อยย้ายแยกไฟล์ทีหลังเมื่อเนื้อหาเยอะขึ้น
 function HomePage() {
@@ -64,7 +66,6 @@ function HomePage() {
 }
 
 export default function App() {
-
   return (
     <div className="min-h-screen bg-bg text-text">
       <Navbar />
@@ -86,7 +87,9 @@ export default function App() {
           /> */}
           <Route path="/lab" element={<LabPage />} />
           <Route path="/lab/:slug" element={<LabDetailPage />} />
-          
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/contact" element={<ContactPage />} />
+
           {/* Add other routes here */}
         </Routes>
       </main>
