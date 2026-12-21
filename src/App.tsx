@@ -2,6 +2,8 @@ import { Link, Route, Routes } from "react-router-dom";
 import { Navbar } from "./components/layout/Navbar.tsx";
 import { useLanguage } from "./contexts/LanguageContext.tsx";
 import { ProjectsPage } from "./pages/ProjectsPage.tsx";
+import { LabPage } from "./pages/LabPage.tsx";
+import { LabDetailPage } from "./pages/LabDetailPage.tsx";
 
 // หน้าแรก (Hero Section) — เดี๋ยวค่อยย้ายแยกไฟล์ทีหลังเมื่อเนื้อหาเยอะขึ้น
 function HomePage() {
@@ -62,7 +64,6 @@ function HomePage() {
 }
 
 export default function App() {
-  const { t } = useLanguage();
 
   return (
     <div className="min-h-screen bg-bg text-text">
@@ -72,11 +73,8 @@ export default function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
 
-          <Route
-            path="/projects"
-            element={<ProjectsPage/>}
-          />
-          <Route
+          <Route path="/projects" element={<ProjectsPage />} />
+          {/* <Route
             path="/lab"
             element={
               <div className="mx-auto max-w-7xl px-6 py-16">
@@ -85,7 +83,10 @@ export default function App() {
                 </h1>
               </div>
             }
-          />
+          /> */}
+          <Route path="/lab" element={<LabPage />} />
+          <Route path="/lab/:slug" element={<LabDetailPage />} />
+          
           {/* Add other routes here */}
         </Routes>
       </main>
