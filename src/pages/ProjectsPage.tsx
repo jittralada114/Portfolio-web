@@ -1,8 +1,8 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { MouseEvent } from "react";
 import { ArrowUpRight, Code2, ExternalLink, Plus } from "lucide-react";
 import { useLanguage } from "../contexts/LanguageContext";
-import { getProjects } from "../services/contentService";
+import { fetchProjects, getProjects } from "../services/contentService";
 import type { Project } from "../types/project";
 
 function BentoProjectCard({
@@ -183,7 +183,13 @@ function BentoProjectCard({
 
 export function ProjectsPage() {
   const { t } = useLanguage();
-  const projects = getProjects();
+
+  const [projects, setProjects] = useState<Project[]>(() => getProjects());
+
+  useEffect(() => {
+    fetchProjects().then(setProjects);
+  }, []);
+
   const [selectedTag, setSelectedTag] = useState("All");
 
   const allTags = ["All", ...new Set(projects.flatMap((p) => p.tags))];
