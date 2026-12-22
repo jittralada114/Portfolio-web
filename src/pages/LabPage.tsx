@@ -65,9 +65,9 @@ export function LabPage() {
               className="flex flex-col overflow-hidden rounded-3xl border border-border bg-surface transition-colors hover:border-primary/60"
             >
               {/* เพิ่มกล่อง Live Preview ด้านบน */}
-              <div className="relative flex h-80 items-center justify-center overflow-hidden border-b border-border bg-bg/60 p-4">
+              <div className="relative flex h-96 items-center justify-center overflow-hidden border-b border-border">
                 {DemoComponent && (
-                  <div className="flex w-full origin-center scale-[0.78] items-center justify-center">
+                  <div className="h-full w-full">
                     <Suspense
                       fallback={
                         <span className="text-xs text-muted">Loading...</span>
