@@ -1,22 +1,22 @@
-import { useState } from 'react'
-import { Highlight, themes } from 'prism-react-renderer'
-import { Check, Copy, FileCode } from 'lucide-react'
-import { useTheme } from '../../contexts/ThemeContext'
-import type { LabCodeFile } from '../../labs/registry'
+import { useState } from "react";
+import { Highlight, themes } from "prism-react-renderer";
+import { Check, Copy, FileCode } from "lucide-react";
+import { useTheme } from "../../contexts/ThemeContext";
+import type { LabCodeFile } from "../../labs/registry";
 
 export function CodeViewer({ files }: { files: LabCodeFile[] }) {
-  const { theme } = useTheme()
-  const [selectedIndex, setSelectedIndex] = useState(0)
-  const [copied, setCopied] = useState(false)
+  const { theme } = useTheme();
+  const [selectedIndex, setSelectedIndex] = useState(0);
+  const [copied, setCopied] = useState(false);
 
-  const activeFile = files[selectedIndex]
-  if (!activeFile) return null
+  const activeFile = files[selectedIndex];
+  if (!activeFile) return null;
 
   const handleCopy = async () => {
-    await navigator.clipboard.writeText(activeFile.code)
-    setCopied(true)
-    setTimeout(() => setCopied(false), 2000)
-  }
+    await navigator.clipboard.writeText(activeFile.code);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
 
   return (
     <div className="overflow-hidden bg-bg">
@@ -29,8 +29,8 @@ export function CodeViewer({ files }: { files: LabCodeFile[] }) {
               onClick={() => setSelectedIndex(index)}
               className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
                 index === selectedIndex
-                  ? 'bg-primary/15 text-primary'
-                  : 'text-muted hover:text-text'
+                  ? "bg-primary/15 text-primary"
+                  : "text-muted hover:text-text"
               }`}
             >
               <FileCode size={13} />
@@ -46,29 +46,32 @@ export function CodeViewer({ files }: { files: LabCodeFile[] }) {
           onClick={handleCopy}
           className="ml-2 flex shrink-0 items-center gap-1.5 rounded-lg border border-border bg-bg px-3 py-1.5 text-xs font-medium text-text transition-colors hover:border-primary"
         >
-          {copied ? <Check size={14} className="text-emerald-400" /> : <Copy size={14} />}
-          {copied ? 'Copied!' : 'Copy'}
+          {copied ? (
+            <Check size={14} className="text-emerald-400" />
+          ) : (
+            <Copy size={14} />
+          )}
+          {copied ? "Copied!" : "Copy"}
         </button>
       </div>
 
       {/* กล่องแสดงโค้ดพร้อมสีไฮไลต์ + เลขบรรทัด (เปลี่ยนธีมตาม Dark/Light Mode) */}
       <Highlight
-        theme={theme === 'dark' ? themes.nightOwl : themes.github}
+        theme={theme === "dark" ? themes.nightOwl : themes.github}
         code={activeFile.code.trim()}
         language={activeFile.language}
       >
         {({ className, style, tokens, getLineProps, getTokenProps }) => (
           <pre
-            className={`${className} max-h-[500px] overflow-auto p-5 text-xs leading-6`}
+            className={`${className} custom-scrollbar max-h-[500px] overflow-x-hidden overflow-y-auto whitespace-pre-wrap p-5 text-xs leading-6`}
             style={style}
           >
             {tokens.map((line, i) => (
-              <div key={i} {...getLineProps({ line })} className="table-row">
-                {/* เลขบรรทัด (select-none = เวลาลากคลุมก๊อปโค้ดจะไม่ติดเลขบรรทัดไปด้วย!) */}
-                <span className="table-cell select-none pr-4 text-right text-[11px] opacity-40">
+              <div key={i} {...getLineProps({ line })} className="flex">
+                <span className="w-8 shrink-0 select-none pr-3 text-right text-[11px] opacity-40">
                   {i + 1}
                 </span>
-                <span className="table-cell">
+                <span className="min-w-0 flex-1 break-words">
                   {line.map((token, key) => (
                     <span key={key} {...getTokenProps({ token })} />
                   ))}
@@ -79,5 +82,5 @@ export function CodeViewer({ files }: { files: LabCodeFile[] }) {
         )}
       </Highlight>
     </div>
-  )
+  );
 }
